@@ -1,0 +1,6 @@
+# Dezelfde app met een hoger nummer, alleen om het bijwerken te testen. Wordt nooit uitgebracht.
+extends: ./electron-builder.yml
+extraMetadata:
+  version: 99.0.0
+directories:
+  output: dist-next

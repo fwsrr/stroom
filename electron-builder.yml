@@ -1,0 +1,44 @@
+appId: io.github.fwsrr.stroom
+productName: Stroom Desktop
+copyright: Copyright (c) 2026 fwsrr
+npmRebuild: false
+electronLanguages: [en-US, nl, de, fr, es]
+files:
+  - package.json
+  - src/**
+  - build/icon.png
+  - build/tv/*.jpg
+  - node_modules/@fontsource-variable/mona-sans/standard.css
+  - node_modules/@fontsource-variable/mona-sans/files/*-standard-normal.woff2
+  - node_modules/@fontsource-variable/mona-sans/LICENSE
+extraResources:
+  - from: vendor/mpv
+    to: mpv
+extraFiles:
+  - from: LICENSE
+    to: LICENSE.txt
+  - THIRD-PARTY-NOTICES.txt
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+win:
+  target:
+    - target: nsis
+      arch: x64
+  icon: build/icon.png
+  artifactName: Stroom-Desktop-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Stroom Desktop
+  installerLanguages: [en_US, nl_NL, de_DE, fr_FR, es_ES]
+  include: build/installer.nsh
+publish:
+  provider: github
+  owner: fwsrr
+  repo: stroom

@@ -1,0 +1,56 @@
+{
+  "0.9.1": {
+    "en": [
+      ["A folder of its own", "New installations get a folder for films and downloads, next to the app. Yours stays where it was. You can change and open it in Settings."],
+      ["Small, standard or large", "The size of text, buttons and covers now has three clear choices, and it can be smaller too."]
+    ],
+    "nl": [
+      ["Een eigen map", "Wie Stroom nieuw installeert krijgt een map voor films en downloads, naast de app. Jouw map blijft waar hij was. Bij Instellingen kun je hem veranderen en openen."],
+      ["Klein, standaard of groot", "De grootte van tekst, knoppen en covers heeft nu drie duidelijke keuzes, en het kan dus ook kleiner."]
+    ],
+    "de": [
+      ["Ein eigener Ordner", "Neue Installationen bekommen einen Ordner für Filme und Downloads, neben der App. Deiner bleibt, wo er war. In den Einstellungen kannst du ihn ändern und öffnen."],
+      ["Klein, Standard oder groß", "Für die Größe von Text, Schaltflächen und Covern gibt es jetzt drei klare Stufen, und es geht auch kleiner."]
+    ],
+    "fr": [
+      ["Un dossier à part", "Les nouvelles installations ont un dossier pour les films et les téléchargements, à côté de l’app. Le vôtre ne bouge pas. Vous pouvez le changer et l’ouvrir dans Réglages."],
+      ["Petite, standard ou grande", "La taille du texte, des boutons et des affiches offre maintenant trois choix clairs, dont une plus petite."]
+    ],
+    "es": [
+      ["Una carpeta propia", "Las instalaciones nuevas tienen una carpeta para películas y descargas, junto a la app. La tuya sigue donde estaba. Puedes cambiarla y abrirla en Ajustes."],
+      ["Pequeño, estándar o grande", "El tamaño del texto, los botones y las carátulas tiene ahora tres opciones claras, y también puede ser más pequeño."]
+    ]
+  },
+  "0.9.0": {
+    "en": [
+      ["Update with one button", "When there is a new version, a message appears. Click once and Stroom fetches it, installs it and opens again."],
+      ["Everything bigger", "Text, buttons and covers can be enlarged. Choose it in Settings, or press Ctrl and plus."],
+      ["Help when you need it", "The question mark at the top right answers the most common questions and lists the keyboard shortcuts."],
+      ["You can see it loading", "Covers and lists that need a moment show where they will appear. If something takes unusually long, Stroom says so."]
+    ],
+    "nl": [
+      ["Bijwerken met één knop", "Is er een nieuwe versie, dan krijg je een melding. Eén klik en Stroom haalt hem op, installeert hem en gaat weer open."],
+      ["Alles groter", "Tekst, knoppen en covers kunnen groter. Kies het bij Instellingen, of druk op Ctrl en plus."],
+      ["Hulp als je die nodig hebt", "Het vraagteken rechtsboven beantwoordt de meest gestelde vragen en toont de sneltoetsen."],
+      ["Je ziet dat er iets laadt", "Covers en lijsten die even nodig hebben laten zien waar ze komen te staan. Duurt iets echt lang, dan zegt Stroom dat."]
+    ],
+    "de": [
+      ["Aktualisieren mit einem Klick", "Gibt es eine neue Version, erscheint eine Meldung. Ein Klick, und Stroom lädt sie, installiert sie und öffnet sich wieder."],
+      ["Alles größer", "Text, Schaltflächen und Cover lassen sich vergrößern. Wähle es in den Einstellungen oder drücke Strg und Plus."],
+      ["Hilfe, wenn du sie brauchst", "Das Fragezeichen oben rechts beantwortet die häufigsten Fragen und zeigt die Tastenkürzel."],
+      ["Du siehst, dass etwas lädt", "Cover und Listen, die einen Moment brauchen, zeigen schon ihren Platz. Dauert etwas ungewöhnlich lange, sagt Stroom es dir."]
+    ],
+    "fr": [
+      ["Mise à jour en un clic", "Quand une nouvelle version existe, un message apparaît. Un clic, et Stroom la télécharge, l’installe et se rouvre."],
+      ["Tout en plus grand", "Le texte, les boutons et les affiches peuvent être agrandis. Choisissez-le dans Réglages, ou appuyez sur Ctrl et plus."],
+      ["De l’aide si besoin", "Le point d’interrogation en haut à droite répond aux questions courantes et montre les raccourcis clavier."],
+      ["Le chargement est visible", "Les affiches et les listes qui prennent un instant montrent déjà leur place. Si c’est vraiment long, Stroom vous le dit."]
+    ],
+    "es": [
+      ["Actualizar con un clic", "Cuando hay una versión nueva, aparece un aviso. Un clic y Stroom la descarga, la instala y vuelve a abrirse."],
+      ["Todo más grande", "El texto, los botones y las carátulas se pueden agrandar. Elígelo en Ajustes o pulsa Ctrl y más."],
+      ["Ayuda cuando la necesites", "El signo de interrogación de arriba a la derecha responde a las preguntas más comunes y muestra los atajos de teclado."],
+      ["Se ve que está cargando", "Las carátulas y listas que tardan un momento muestran ya su sitio. Si algo tarda demasiado, Stroom te lo dice."]
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src stroom:; img-src 'self' data: stroom: https://images.metahub.space https://live.metahub.space https://shared.steamstatic.com">
+  <title>Stroom</title>
+  <link rel="stylesheet" href="../../node_modules/@fontsource-variable/mona-sans/standard.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body data-phase="starting">
+  <svg hidden>
+    <symbol id="i-pause" viewBox="0 0 20 20"><path d="M7 4.5v11M13 4.5v11"/></symbol>
+    <symbol id="i-play" viewBox="0 0 20 20"><path d="M6.5 4.2v11.6L15.5 10z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 20 20"><path d="M2.8 5.2h5l1.7 2h7.7v8.6H2.8z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 20 20"><path d="M3 6h7M14.500 6H17M3 14h2.500M10 14h7"/><circle cx="12.200" cy="6" r="2.200"/><circle cx="7.700" cy="14" r="2.200"/></symbol>
+    <symbol id="i-help" viewBox="0 0 20 20"><path d="M7.200 7.300a2.900 2.900 0 1 1 4.400 2.500c-1 .6-1.600 1.200-1.600 2.300M10 15.200v.1"/></symbol>
+    <symbol id="i-back" viewBox="0 0 20 20"><path d="M12 4.5 6.5 10l5.5 5.5"/></symbol>
+  </svg>
+
+  <div id="glow" class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="bar">
+    <nav class="nav" data-t-label="nav">
+      <button type="button" data-page="films" data-t="nav.films"></button>
+      <button type="button" data-page="games" data-t="nav.games"></button>
+      <button type="button" data-page="search" data-t="search"></button>
+      <button type="button" data-page="downloads"><i data-t="nav.downloads"></i> <span id="busyCount"></span></button>
+    </nav>
+    <button id="vpn" type="button" class="vpn"></button>
+    <button id="updateBtn" type="button" class="get" data-t="up.button" hidden></button>
+    <button id="helpBtn" type="button" class="gear" data-t-label="help" data-t-title="help"><svg aria-hidden="true"><use href="#i-help"/></svg></button>
+    <button type="button" class="gear" data-page="settings" data-t-label="settings" data-t-title="settings"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+  </header>
+
+  <main id="main">
+    <section id="films" class="page" hidden></section>
+    <section id="games" class="page" hidden></section>
+
+    <section id="search" class="page" hidden>
+      <div class="top">
+        <form id="seekForm" class="seek" role="search">
+          <input id="seek" type="search" spellcheck="false" autocomplete="off" data-t-label="shelf.seek" data-t-hint="seek.hint">
+        </form>
+        <p id="seekLead" class="lead" role="status"></p>
+      </div>
+      <div id="seekOffer" class="offer" hidden>
+        <p id="seekOfferText"></p>
+        <button id="seekGet" type="button" class="solid"></button>
+      </div>
+      <div id="hints" class="wall small hints" hidden></div>
+      <div id="seekTools" class="tools" hidden>
+        <div id="seekTabs" class="tabs" role="group" data-t-label="filter"></div>
+        <select id="seekFrom" class="sort" data-t-label="seek.site"></select>
+        <select id="seekSort" class="sort" data-t-label="order"></select>
+        <button id="seekSources" type="button" class="quiet" data-t="src"></button>
+      </div>
+      <div id="hits" class="hits"></div>
+      <p id="seekEmpty" class="empty" hidden></p>
+    </section>
+
+    <section id="downloads" class="page" hidden>
+      <div class="top">
+        <h1 id="headline" data-t="dl.connecting"></h1>
+        <p id="subline" class="lead" data-t="dl.connectingSub"></p>
+        <form id="add" class="add">
+          <input id="link" type="text" spellcheck="false" autocomplete="off" data-t-label="dl.linkLabel" data-t-hint="dl.linkHint">
+          <button id="addBtn" type="submit" hidden data-t="add"></button>
+          <button id="pick" type="button" class="quiet" data-t="dl.pick"></button>
+        </form>
+        <button id="clip" class="clip" type="button" hidden><i data-t="clip.line"></i> <b data-t="add"></b></button>
+      </div>
+      <div id="listing">
+        <div class="tabs" role="group" data-t-label="filter">
+          <button type="button" data-tab="busy" aria-pressed="true"><i data-t="dl.busy"></i> <span></span></button>
+          <button type="button" data-tab="done" aria-pressed="false"><i data-t="done"></i> <span></span></button>
+        </div>
+        <div id="list" class="list"></div>
+        <p id="empty" class="empty" hidden></p>
+      </div>
+      <div id="notice" class="notice" hidden>
+        <p id="noticeText"></p>
+        <div class="acts">
+          <button id="noticeBtn" type="button" class="solid"></button>
+          <button id="noticeRetry" type="button" data-t="dl.retry" hidden></button>
+          <button id="noticeAlt" type="button" class="quiet" data-t="dl.pointQbt" hidden></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="storage" class="page" hidden></section>
+
+    <section id="settings" class="page" hidden></section>
+
+    <section id="detail" class="page detailpage" hidden></section>
+  </main>
+
+  <footer class="foot">
+    <button id="folder" type="button" class="quiet"><span id="folderName"></span></button>
+    <span id="free"></span>
+    <label class="calm">
+      <input id="quiet" type="checkbox" role="switch"> <span data-t="dl.quiet"></span>
+    </label>
+  </footer>
+
+  <div id="drop" class="drop" aria-hidden="true"><p data-t="drop"></p></div>
+  <section id="update" class="update" role="status" hidden></section>
+  <div id="toast" class="toast" role="status" hidden><span></span><button type="button"></button></div>
+
+  <dialog id="closeAsk">
+    <h2></h2>
+    <p data-t="close.text"></p>
+    <form method="dialog">
+      <button value="background" class="solid" autofocus data-t="close.stay"></button>
+      <button value="quit" class="quiet" data-t="close.quit"></button>
+    </form>
+  </dialog>
+
+  <dialog id="folders">
+    <h2 data-t="folders.title"></h2>
+    <p data-t="folders.text"></p>
+    <ul id="folderList" class="plainlist"></ul>
+    <form method="dialog">
+      <button id="folderAdd" type="button" class="solid" data-t="folders.add"></button>
+      <button class="quiet" data-t="close"></button>
+    </form>
+  </dialog>
+
+  <dialog id="tv" class="tv"></dialog>
+
+  <dialog id="ask"></dialog>
+
+  <dialog id="hello" class="hello"></dialog>
+
+  <dialog id="sources" class="wide">
+    <h2 data-t="src"></h2>
+    <p data-t="src.text"></p>
+    <ul id="sourcesOn" class="plainlist two"></ul>
+    <div id="sourcesMore">
+    <form class="add" id="sourcesForm">
+      <input id="sourcesFind" type="text" spellcheck="false" autocomplete="off" data-t-label="src.find" data-t-hint="src.add">
+    </form>
+    <div class="tools pickers">
+      <div id="sourcesTabs" class="tabs" role="group" data-t-label="src.kind"></div>
+      <select id="sourcesTongue" class="sort" data-t-label="language">
+        <option value="en" data-t="src.mine"></option>
+        <option value="" data-t="src.allLangs"></option>
+      </select>
+    </div>
+    <ul id="sourcesAll" class="plainlist two scroll"></ul>
+    </div>
+    <form method="dialog"><button class="solid" data-t="done"></button></form>
+  </dialog>
+
+  <dialog id="match" class="wide">
+    <h2 id="matchTitle"></h2>
+    <form id="matchForm" class="add">
+      <input id="matchText" type="text" spellcheck="false" autocomplete="off" data-t-label="match.title">
+      <button type="submit" data-t="search"></button>
+    </form>
+    <div id="matchList" class="wall small"></div>
+    <p id="matchNote" class="empty" hidden></p>
+    <form method="dialog">
+      <button id="matchOwn" type="button" class="strong" data-t="match.own"></button>
+      <button class="quiet" data-t="cancel"></button>
+    </form>
+  </dialog>
+
+  <div id="intro" hidden>
+    <div class="deep"><p id="introText"><b>Stroom</b></p></div>
+    <div class="tide"><i></i><i></i><i></i></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

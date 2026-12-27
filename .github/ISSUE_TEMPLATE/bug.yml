@@ -1,0 +1,17 @@
+name: Something is broken
+description: Iets werkt niet
+body:
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: input
+    attributes:
+      label: Version of Stroom and Windows
+      description: Settings, About Stroom
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Log
+      description: Settings, About Stroom, Show log. Read it first and remove titles or names you don't want to share.
+      render: text

@@ -1,0 +1,5 @@
+* text=auto
+*.png binary
+*.jpg binary
+THIRD-PARTY-NOTICES.txt text eol=crlf
+build/installer.nsh text eol=crlf

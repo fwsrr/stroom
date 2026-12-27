@@ -1,0 +1,107 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm audit --audit-level=high
+
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run mpv
+      - run: npm run dist
+      - name: A newer version, only to test updating
+        run: npx electron-builder --win --config tools/volgende.yml --publish never
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: next
+          path: |
+            dist-next/*.exe
+            dist-next/*.blockmap
+            dist-next/latest.yml
+          if-no-files-found: error
+          retention-days: 1
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem dist/*.exe | ForEach-Object { "$((Get-FileHash $_).Hash.ToLower())  $($_.Name)`n" } | Set-Content -NoNewline dist/SHA256SUMS.txt
+          Get-Content dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installer
+          path: |
+            dist/*.exe
+            dist/*.blockmap
+            dist/latest.yml
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+
+  # Een schone pc: installeren, koppelen aan een echte qBittorrent, bijwerken en verwijderen.
+  install:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: installer, path: dist }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: next, path: dist-next }
+      - run: choco install qbittorrent --yes --no-progress
+      - name: Install, link, update, uninstall
+        shell: pwsh
+        run: node tools/pakket.mjs installer (Get-ChildItem dist/*.exe).FullName dist-next
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: screenshots, path: shots, retention-days: 7, if-no-files-found: ignore }
+
+  # Een versielabel (v0.9.0) brengt de versie uit, maar alleen als alles hierboven goed is.
+  # Vanaf dat moment krijgt iedereen met een oudere versie de melding.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, build, install]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: installer, path: dist }
+      - name: Version matches the tag
+        run: test "v$(jq -r .version package.json)" = "$GITHUB_REF_NAME"
+      - name: Source of mpv, required by its licence
+        run: curl -fsSL -o dist/mpv-0.42.0-source.tar.gz https://github.com/mpv-player/mpv/archive/refs/tags/v0.42.0.tar.gz
+      - name: Notes for this version only
+        run: awk '/^## /{p=($2==v)} p' v="${GITHUB_REF_NAME#v}" CHANGELOG.md | tail -n +3 > notes.md && test -s notes.md
+      # Eerst alles erop, dan pas zichtbaar: zo ziet niemand een halve uitgave.
+      - run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag --title "Stroom ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest
+        env:
+          GH_TOKEN: ${{ github.token }}

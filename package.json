@@ -1,0 +1,37 @@
+{
+  "name": "stroom-desktop",
+  "productName": "Stroom Desktop",
+  "version": "0.9.1",
+  "description": "A calm home for your films and games, with its own player, on Windows",
+  "author": "fwsrr",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tools/*.test.mjs",
+    "mpv": "node tools/mpv-ophalen.mjs",
+    "dist": "electron-builder --win --config electron-builder.yml --publish never"
+  },
+  "dependencies": {
+    "@fontsource-variable/mona-sans": "^6.0.1",
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "homepage": "https://github.com/fwsrr/stroom",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fwsrr/stroom.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "tar": "8.2.2",
+    "minimatch": "11.0.28",
+    "semver": "7.8.6"
+  }
+}

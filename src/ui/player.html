@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' stroom:">
+  <title>Stroom</title>
+  <link rel="stylesheet" href="../../node_modules/@fontsource-variable/mona-sans/standard.css">
+  <link rel="stylesheet" href="player.css">
+</head>
+<body class="awake loading">
+  <svg hidden>
+    <symbol id="i-pause" viewBox="0 0 20 20"><path d="M6.8 4v12M13.2 4v12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 20 20"><path class="fill" d="M6 3.6v12.8L16 10z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 20 20"><path d="M12 4.5 6.5 10l5.5 5.5"/></symbol>
+    <symbol id="i-rewind" viewBox="0 0 20 20"><path d="M4 4v4h4M4.4 8A6.4 6.4 0 1 1 3.6 11"/></symbol>
+    <symbol id="i-forward" viewBox="0 0 20 20"><path d="M16 4v4h-4M15.6 8a6.4 6.4 0 1 0 .8 3"/></symbol>
+    <symbol id="i-next" viewBox="0 0 20 20"><path class="fill" d="M4 4v12l8.5-6z"/><path d="M15.5 4v12"/></symbol>
+    <symbol id="i-loud" viewBox="0 0 20 20"><path d="M3 7.8v4.4h2.6L9.5 15.500V4.500L5.600 7.800zM12.500 7.400a3.700 3.700 0 0 1 0 5.200M14.800 5a7 7 0 0 1 0 10"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 20 20"><path d="M3 7.800v4.400h2.600L9.500 15.500V4.500L5.600 7.800zM13 8l4 4M17 8l-4 4"/></symbol>
+    <symbol id="i-full" viewBox="0 0 20 20"><path d="M7.500 3.500h-4v4M12.500 3.500h4v4M7.500 16.500h-4v-4M12.500 16.500h4v-4"/></symbol>
+    <symbol id="i-unfull" viewBox="0 0 20 20"><path d="M3.500 7.500h4v-4M16.500 7.500h-4v-4M3.500 12.500h4v4M16.500 12.500h-4v4"/></symbol>
+    <symbol id="i-mini" viewBox="0 0 20 20"><path d="M9 15.500H2.800v-11h14.400V8"/><path class="fill" d="M11.500 11h6v4.800h-6z"/></symbol>
+    <symbol id="i-min" viewBox="0 0 20 20"><path d="M4 10h12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></symbol>
+  </svg>
+
+  <div id="opening" aria-hidden="true"><img id="art" alt="" hidden><p id="opentitle"></p></div>
+  <div id="stage"></div>
+  <div id="pulse" aria-hidden="true"></div>
+
+  <header id="top" class="chrome">
+    <button id="back" class="ic" data-t-label="player.back"><svg><use href="#i-back"/></svg></button>
+    <div class="name"><h1 id="title"></h1><p id="part"></p></div>
+    <div class="win">
+      <button id="mini" class="ic" data-t-label="key.mini" data-t-title="player.miniTip"><svg><use href="#i-mini"/></svg></button>
+      <button id="min" class="ic" data-t-label="player.min" data-t-title="player.min"><svg><use href="#i-min"/></svg></button>
+      <button id="full" class="ic" data-t-label="key.full" data-t-title="player.fullTip"><svg><use href="#i-full"/></svg></button>
+    </div>
+  </header>
+
+  <div id="note" role="status" hidden><span></span><button></button></div>
+  <div id="upnext" hidden><p></p><button id="gonext" class="solid"></button><button id="staynow" data-t="player.credits"></button></div>
+
+  <footer id="bottom" class="chrome">
+    <div id="peek" hidden><img alt=""><p><b></b><span></span></p></div>
+    <div id="scrub" role="slider" tabindex="0" data-t-label="player.place" aria-valuemin="0"><div id="strip"><canvas id="film"></canvas><div id="line"><i></i></div></div><div id="marks"></div></div>
+    <div class="row">
+      <button id="play" class="ic big" data-t-label="dl.pause"><svg><use href="#i-pause"/></svg></button>
+      <button id="rew" class="ic" data-t-label="player.rew" data-t-title="player.rew"><svg><use href="#i-rewind"/></svg></button>
+      <button id="fwd" class="ic" data-t-label="player.fwd" data-t-title="player.fwd"><svg><use href="#i-forward"/></svg></button>
+      <button id="next" class="ic" data-t-label="key.next" data-t-title="player.nextTip" hidden><svg><use href="#i-next"/></svg></button>
+      <button id="clock" data-t-title="player.endTip"><b></b><span></span></button>
+      <div class="vol"><button id="mute" class="ic" data-t-label="key.mute"><svg><use href="#i-loud"/></svg></button><input id="volume" type="range" min="0" max="130" data-t-label="key.volume"></div>
+      <div class="menus">
+        <button data-panel="subs" aria-expanded="false"><span data-t="player.subs"></span><b id="sublabel"></b></button>
+        <button data-panel="audio" aria-expanded="false"><span data-t="player.sound"></span><b id="audiolabel"></b></button>
+        <button data-panel="view" aria-expanded="false"><span data-t="player.picture"></span><b id="viewlabel"></b></button>
+      </div>
+    </div>
+  </footer>
+  <section id="panel" hidden></section>
+  <dialog id="keys"><h2 data-t="player.keys"></h2><dl></dl><button class="solid" data-t="close"></button></dialog>
+  <i class="edge" data-side="n"></i><i class="edge" data-side="s"></i><i class="edge" data-side="w"></i><i class="edge" data-side="e"></i>
+  <i class="edge" data-side="nw"></i><i class="edge" data-side="ne"></i><i class="edge" data-side="sw"></i><i class="edge" data-side="se"></i>
+  <script type="module" src="player.js"></script>
+</body>
+</html>
