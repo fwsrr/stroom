@@ -17,10 +17,17 @@ const check = (name, data) => {
   if (createHash('sha256').update(data).digest('hex') !== SUMS[name]) throw new Error(`${name} is niet het bestand dat we verwachten`)
   return data
 }
-const get = async url => {
-  const r = await fetch(url)
-  if (!r.ok) throw new Error(`${url} geeft ${r.status}`)
-  return Buffer.from(await r.arrayBuffer())
+// GitHub hapert soms even, dan proberen we het nog een paar keer.
+const get = async (url, left = 4) => {
+  try {
+    const r = await fetch(url)
+    if (!r.ok) throw new Error(`${url} geeft ${r.status}`)
+    return Buffer.from(await r.arrayBuffer())
+  } catch (e) {
+    if (!left) throw e
+    await new Promise(done => setTimeout(done, (5 - left) * 3000))
+    return get(url, left - 1)
+  }
 }
 
 const out = path.join(import.meta.dirname, '..', 'vendor', 'mpv')
